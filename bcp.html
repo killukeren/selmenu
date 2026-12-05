@@ -1,0 +1,52 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bcp</title>
+<style>
+  html,body{margin:0;padding:0;font:16px/1.5 system-ui,sans-serif;background:#0b0b0c;color:#e8eaed}
+  #fake{
+    display:none;position:fixed;left:0;right:0;z-index:5;
+    padding:8px 10px;box-sizing:border-box;background:#202124;border-top:1px solid #3c4043;
+  }
+  #fake .pill{
+    display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;
+    background:#35363a;border-radius:20px;font:14px system-ui;color:#e8eaed;
+  }
+  #fake .pill .u{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #pad{height:1800px;padding:16px}
+  textarea{
+    display:block;width:92%;margin:8px auto 40px;height:120px;padding:10px;
+    background:#1d1e20;color:#e8eaed;border:1px solid #3c4043;border-radius:8px;
+    font:16px system-ui;
+  }
+  #hint{position:fixed;top:0;left:0;right:0;padding:4px 8px;background:#000;color:#8ab4f8;font:11px monospace;z-index:9}
+</style>
+
+<div id="hint">scroll &rarr; omnibox hides &rarr; tap textarea</div>
+
+<div id="fake"><div class="pill"><span>&#128274;</span><span class="u">accounts.google.com/signin</span><span>&#8942;</span></div></div>
+
+<div id="pad">scroll down…</div>
+<textarea id="ta" placeholder="tap here"></textarea>
+
+<script>
+const q = new URLSearchParams(location.search);
+const atTop = q.get('top') === '1';
+const fake = document.getElementById('fake');
+
+fake.style.top = atTop ? '0' : 'auto';
+fake.style.bottom = atTop ? 'auto' : '0';
+fake.style.borderTop = atTop ? 'none' : '1px solid #3c4043';
+fake.style.borderBottom = atTop ? '1px solid #3c4043' : 'none';
+
+let shown = false;
+function sync() {
+  if (!shown && window.scrollY > 200) {
+    fake.style.display = 'block';
+    shown = true;
+  }
+}
+window.addEventListener('scroll', sync, {passive: true});
+document.getElementById('ta').addEventListener('focus', () => {
+  if (!shown) { fake.style.display = 'block'; shown = true; }
+});
+</script>
