@@ -23,6 +23,7 @@ document.getElementById('pad').style.height = pad + 'px';
 
 const t = document.getElementById('t');
 const hud = document.getElementById('hud');
+if (q.get('js') !== '1') hud.style.display = 'none';
 if (q.get('pos') === 'end') document.getElementById('fill').after(t);
 
 function select() {
