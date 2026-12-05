@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "environment": "chrome-android",
+  "binary": "chrome",
+  "build": "release",
+  "flags": [],
+  "poc": "index.html",
+  "server": {"file": "server.py", "port": 8000},
+  "patch": null,
+  "proposed_fix": null,
+  "operating_system": ["Android"],
+  "arch": "arm64",
+  "chrome_version": null,
+  "crash_log": null,
+  "preconditions": "Chrome on Android with the toolbar position set to bottom (Settings > Toolbar position). The page must be focused so a tap reaches it; the selection is triggered by the page itself, so no text-drag gesture is needed.",
+  "user_interaction": "Open http://localhost:8000/index.html?js=1&m=big, wait until the page and the bottom toolbar are idle, then tap anywhere once. The page selects the whole document; the floating Copy/Share toolbar is positioned over the bottom toolbar and covers the URL text. Refresh and repeat to confirm. index.html?spoof=1&js=1&m=big adds a URL-looking strip inside the page for the same interaction."
+}
