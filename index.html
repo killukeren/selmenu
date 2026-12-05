@@ -1,0 +1,43 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>selmenu</title>
+<style>
+  html,body{margin:0;padding:0;font:16px/1.4 sans-serif;background:#fff;color:#111}
+  #pad{width:100%}
+  #t{margin:0;padding:10px 12px;background:#ffe9a8}
+  #fill{height:3000px}
+  #hud{position:fixed;left:0;bottom:0;right:0;padding:6px 10px;background:#111;color:#fff;font:12px/1.3 monospace}
+</style>
+
+<div id="pad"></div>
+<p id="t">SELECT ME &mdash; tap anywhere. This line is the selection target.</p>
+<div id="fill"></div>
+<div id="hud">mode=- sel=-</div>
+
+<script>
+const q = new URLSearchParams(location.search);
+const mode = q.get('m') || 'big';        // big | line
+const pad  = +q.get('y') || 0;           // px above the target line
+document.getElementById('pad').style.height = pad + 'px';
+
+const t = document.getElementById('t');
+const hud = document.getElementById('hud');
+if (q.get('pos') === 'end') document.getElementById('fill').after(t);
+
+function select() {
+  try {
+    if (mode === 'line') {
+      getSelection().selectAllChildren(t);
+    } else {
+      document.execCommand('selectAll');
+      if (!getSelection().toString()) getSelection().selectAllChildren(document.body);
+    }
+  } catch (e) {}
+  hud.textContent = 'mode=' + mode + ' y=' + pad + ' sel=' + getSelection().toString().length;
+}
+
+// Same trigger shape as the original report: mousedown on the document.
+for (const ev of ['pointerdown', 'mousedown', 'click', 'touchstart']) {
+  document.addEventListener(ev, select, {passive: true});
+}
+</script>
