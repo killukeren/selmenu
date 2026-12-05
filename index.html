@@ -36,8 +36,19 @@ function select() {
   hud.textContent = 'mode=' + mode + ' y=' + pad + ' sel=' + getSelection().toString().length;
 }
 
-// Same trigger shape as the original report: mousedown on the document.
-for (const ev of ['pointerdown', 'mousedown', 'click', 'touchstart']) {
-  document.addEventListener(ev, select, {passive: true});
+// Select at the end of the tap, and swallow the tap so Chrome does not clear the
+// selection again before the floating menu is shown.
+let lastRun = 0;
+function once() {
+  if (Date.now() - lastRun < 300) return;
+  lastRun = Date.now();
+  select();
 }
+document.addEventListener('touchend', (e) => { once(); e.preventDefault(); }, {passive: false});
+document.addEventListener('mouseup', once);
+document.addEventListener('click', (e) => { once(); e.preventDefault(); });
+
+// Fallback: long-press the yellow line to select by hand. The menu is the floating
+// Copy/Share/Web-search bar, not the blue highlight.
+
 </script>
