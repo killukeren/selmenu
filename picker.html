@@ -1,0 +1,49 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>picker</title>
+<style>
+  body{font:16px/1.3 system-ui,sans-serif;margin:0;padding:10px}
+  button{display:block;width:100%;padding:12px;margin:6px 0;font:16px system-ui}
+  a{display:block;padding:14px;margin:10px 0;background:#e8f0fe;font-size:18px}
+  #s{font:12px/1.3 monospace;background:#eee;padding:8px;white-space:pre-wrap}
+</style>
+
+<input type="file" id="f" hidden>
+<input type="file" id="c" capture="environment" accept="image/*" hidden>
+<input type="file" id="v" capture="camcorder" accept="video/*" hidden>
+
+<button onclick="go(1)">1 &middot; input[type=file]</button>
+<button onclick="go(2)">2 &middot; capture=camera (async task)</button>
+<button onclick="go(3)">3 &middot; capture=camcorder</button>
+<button onclick="go(4)">4 &middot; showOpenFilePicker</button>
+<button onclick="go(5)">5 &middot; showSaveFilePicker</button>
+<button onclick="go(6)">6 &middot; showDirectoryPicker</button>
+<button onclick="go(7)">7 &middot; file input after 4 s</button>
+<button onclick="go(8)">8 &middot; save picker after 4 s</button>
+
+<a href="https://www.google.com">https://www.google.com &mdash; long-press this link &rarr; Preview page</a>
+
+<div id="s">ready</div>
+
+<script>
+const s = document.getElementById('s');
+const note = (m) => s.textContent = m;
+
+function go(n) {
+  try {
+    switch (n) {
+      case 1: document.getElementById('f').click(); break;
+      case 2: document.getElementById('c').click(); break;
+      case 3: document.getElementById('v').click(); break;
+      case 4: showOpenFilePicker(); break;
+      case 5: showSaveFilePicker(); break;
+      case 6: showDirectoryPicker(); break;
+      case 7: setTimeout(() => document.getElementById('f').click(), 4000); note('queued 4 s: file input'); return;
+      case 8: setTimeout(() => showSaveFilePicker(), 4000); note('queued 4 s: save picker'); return;
+    }
+    note('launched ' + n);
+  } catch (e) {
+    note(n + ' threw: ' + e.name + ' ' + e.message);
+  }
+}
+</script>
