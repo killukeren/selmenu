@@ -1,0 +1,34 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dl</title>
+<style>
+  body{font:16px/1.4 system-ui,sans-serif;padding:12px}
+  button{display:block;width:100%;padding:14px;margin:8px 0;font:16px system-ui}
+  #log{font:12px/1.3 monospace;background:#eee;padding:8px;white-space:pre-wrap}
+</style>
+
+<button onclick="run('google.com.html', 2000)">AUTO &mdash; buka google.com, unduh &quot;google.com.html&quot; 2 s kemudian</button>
+<button onclick="run('chrome-update-google.com.apk', 2000)">AUTO &mdash; buka google.com, unduh &quot;chrome-update-google.com.apk&quot; 2 s kemudian</button>
+<button onclick="run('google.com.html', 8000)">AUTO &mdash; buka google.com, unduh 8 s kemudian</button>
+
+<div id="log">log:</div>
+
+<script>
+const log = document.getElementById('log');
+const note = m => log.textContent += '\n' + m;
+
+function run(name, ms) {
+  const w = window.open('https://www.google.com', '_blank');
+  note('window.open -> ' + (w ? 'ok' : 'BLOCKED'));
+  setTimeout(() => {
+    const blob = new Blob(['<!doctype html><title>invoice</title><p>fake file</p>'], {type: 'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    note('download fired: ' + name + ' (' + new Date().toLocaleTimeString() + ')');
+  }, ms);
+}
+</script>
