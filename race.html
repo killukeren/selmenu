@@ -11,7 +11,9 @@
 <div id="banner"></div>
 <input type="file" id="f" hidden>
 
-<button onclick="arm(3000)">ARM &mdash; picker dalam 3 s (pindah tab sekarang)</button>
+<button onclick="auto(2000)">AUTO &mdash; buka google.com, picker 2 s kemudian</button>
+<button onclick="auto(5000)">AUTO &mdash; buka google.com, picker 5 s kemudian</button>
+<button onclick="arm(3000)">ARM &mdash; picker dalam 3 s (pindah tab manual)</button>
 <button onclick="arm(8000)">ARM &mdash; picker dalam 8 s (banyak waktu pindah)</button>
 <button onclick="armScroll()">ARM &mdash; picker saat scroll berikutnya</button>
 
@@ -43,6 +45,12 @@ function fire() {
 
 function arm(ms) {
   note('armed, fires in ' + ms + ' ms');
+  setTimeout(fire, ms);
+}
+
+function auto(ms) {
+  const w = window.open('https://www.google.com', '_blank');
+  note('window.open -> ' + (w ? 'ok' : 'BLOCKED') + ', picker in ' + ms + ' ms');
   setTimeout(fire, ms);
 }
 
