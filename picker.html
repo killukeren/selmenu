@@ -20,6 +20,7 @@
 <button onclick="go(6)">6 &middot; showDirectoryPicker</button>
 <button onclick="go(7)">7 &middot; file input after 4 s</button>
 <button onclick="go(8)">8 &middot; save picker after 4 s</button>
+<button onclick="spam()">9 &middot; SPAM save+open+file &times;30 (2 s)</button>
 
 <a href="https://www.google.com">https://www.google.com &mdash; long-press this link &rarr; Preview page</a>
 
@@ -28,6 +29,20 @@
 <script>
 const s = document.getElementById('s');
 const note = (m) => s.textContent = m;
+
+function spam() {
+  note('spamming 30 picker requests over 2 s…');
+  let i = 0;
+  const t = setInterval(() => {
+    try {
+      const pick = i % 3;
+      if (pick === 0) document.getElementById('f').click();
+      else if (pick === 1) showSaveFilePicker().catch(() => {});
+      else showOpenFilePicker().catch(() => {});
+    } catch (e) {}
+    if (++i >= 30) { clearInterval(t); note('spam done (30)'); }
+  }, 66);
+}
 
 function go(n) {
   try {
