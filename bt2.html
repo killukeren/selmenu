@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>bt2</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;padding:30px;max-width:640px}
+  a.btn{display:block;padding:16px;margin:12px 0;background:#e8f0fe;font-size:18px;text-decoration:none;color:#0b57d0}
+  #s{margin-top:16px;font:13px/1.4 monospace;background:#eee;padding:10px;white-space:pre-wrap}
+</style>
+
+<p>Klik link. Link membuka chrome.google.com di tab depan dan, di klik yang sama,
+memicu pemilih device Bluetooth. Lihat di tab mana bubble pemilihnya muncul.</p>
+
+<a class="btn" id="go" href="https://chrome.google.com" target="_blank">https://chrome.google.com &mdash; klik ini</a>
+<div id="s">idle</div>
+
+<script>
+const s = document.getElementById('s');
+document.getElementById('go').addEventListener('click', () => {
+  s.textContent = 'requesting…';
+  navigator.bluetooth.requestDevice({acceptAllDevices: true})
+    .then(d => s.textContent = 'selected: ' + (d.name || d.id))
+    .catch(e => s.textContent = 'result: ' + e.name);
+});
+</script>
