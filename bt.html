@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>bt</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;padding:30px;max-width:640px}
+  button{padding:14px 20px;font:16px system-ui}
+  #s{margin-top:16px;font:13px/1.4 monospace;background:#eee;padding:10px;white-space:pre-wrap}
+</style>
+
+<button id="go">Pair a device</button>
+<div id="s">idle. Klik tombol, lalu segera Ctrl+Tab (atau pindah tab).\nAmati: bubble/popup pemilih device ikut hilang, atau menetap di tab lain?</div>
+
+<script>
+const s = document.getElementById('s');
+document.getElementById('go').addEventListener('click', () => {
+  s.textContent = 'requesting…';
+  navigator.bluetooth.requestDevice({acceptAllDevices: true})
+    .then(d => s.textContent = 'selected: ' + (d.name || d.id))
+    .catch(e => s.textContent = 'result: ' + e.name);
+});
+</script>
